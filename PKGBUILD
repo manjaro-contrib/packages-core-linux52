@@ -14,9 +14,9 @@ _aufs=20181217
 _bfq=v9
 _bfqdate=20181212
 _sub=0
-_rc=rc2
-_commit=036e34310931e64ce4f1edead435708cd517db10
-_shortcommit=${_rc}.d0531.g${_commit:0:7}
+_rc=rc3
+_commit=f2c7c76c5d0a443053e94adb9f0918fa2fb85c3a
+_shortcommit=${_rc}.d0603.g${_commit:0:7}
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -61,7 +61,7 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('496bea3300bee93e4e94ff5a24a1ff3e8a8dd78b9ab1fb3507b3c7bf7a83db18'
+sha256sums=('fc15a4c8893f8bb75f4202a90692365451659735433077fac3815a984636f06e'
             'be207fbc8149150ff0c9e917c8d969ca8a4e328c1e8b7df35ab933474faa0ceb'
             'f5903377d29fc538af98077b81982efdc091a8c628cb85566e88e1b5018f12bf'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
