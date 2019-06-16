@@ -4,6 +4,7 @@
 
 # Maintainer: Philip Müller (x86_64) <philm@manjaro.org>
 # Maintainer: Jonathon Fernyhough (i686) <jonathon@manjaro.org>
+# Contributor: Helmut Stult <helmut[at]manjaro[dot]org>
 
 pkgbase=linux52
 pkgname=('linux52' 'linux52-headers')
@@ -14,9 +15,9 @@ _aufs=20181217
 _bfq=v9
 _bfqdate=20181212
 _sub=0
-_rc=rc4
-_commit=d1fdb6d8f6a4109a4263176c84b899076a5f8008
-_shortcommit=${_rc}.d0608.g${_commit:0:7}
+_rc=rc5
+_commit=9e0babf2c06c73cda2c0cd37a1653d823adb40ec
+_shortcommit=${_rc}.d0616.g${_commit:0:7}
 pkgver=${_basekernel}${_shortcommit}
 #pkgver=${_basekernel}.${_sub}
 pkgrel=1
@@ -61,9 +62,9 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('646ae9c3a277adbfd50e631f79eb9f600f1da83480542e0699e472ebad7a76a8'
+sha256sums=('0f2c430064e1878f88cbb262efcfc1207844f237dd2f30fc73df2f0adc16d219'
             'be207fbc8149150ff0c9e917c8d969ca8a4e328c1e8b7df35ab933474faa0ceb'
-            'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
+            'f5903377d29fc538af98077b81982efdc091a8c628cb85566e88e1b5018f12bf'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
