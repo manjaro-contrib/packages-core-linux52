@@ -15,12 +15,13 @@ _aufs=20181217
 _bfq=v9
 _bfqdate=20181212
 _sub=0
-_rc=rc7
-_commit=6fbc7275c7a9ba97877050335f290341a1fd8dbf
-_shortcommit=${_rc}.d0630.g${_commit:0:7}
-pkgver=${_basekernel}${_shortcommit}
-#pkgver=${_basekernel}.${_sub}
-pkgrel=1
+_rc=
+_date=
+_commit=0ecfebd2b52404ae0c54a878c872bb93363ada36
+_shortcommit=${_rc}.d${_date}.g${_commit:0:7}
+#pkgver=${_basekernel}${_shortcommit}
+pkgver=${_basekernel}.${_sub}
+pkgrel=0
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -62,9 +63,9 @@ source=(#"https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('6f933a5c6ea4c48541da79604af15b7e199cf9d40f50dcb59910f177eac3a526'
-            'be207fbc8149150ff0c9e917c8d969ca8a4e328c1e8b7df35ab933474faa0ceb'
-            'f5903377d29fc538af98077b81982efdc091a8c628cb85566e88e1b5018f12bf'
+sha256sums=('3ca67acb3f9c2e336849e93430808a69bdfc7473a0e9c1ab245c09d9aaa62b39'
+            'b058ce23794c806f87a66eaf221a9140f6fc40b918532465f9687a08688df424'
+            'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
@@ -139,9 +140,6 @@ prepare() {
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
     sed -i "s|CONFIG_LOCALVERSION_AUTO=.*|CONFIG_LOCALVERSION_AUTO=n|" ./.config
   fi
-
-  # set patchlevel to 2
-  sed -ri "s|^(PATCHLEVEL =).*|\1 2|" Makefile
 
   # set extraversion to pkgrel
   sed -ri "s|^(EXTRAVERSION =).*|\1 -${pkgrel}|" Makefile
