@@ -48,6 +48,12 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
         # MANJARO Patches
+        # Ubuntu Appamor Patches
+        '0001-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
+        '0002-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/7a291673471aa583694ee760aa33e5a3f5ae9a9e.patch'
+        '0003-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/9ae046ed7b54b01078e33227fa266282c41f981d.patch'
+        '0004-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/b6a5dfbaa728854457570bf72b693a89550cc1f8.patch'
+        '0005-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/af458e4fd0f22e1ddf76483c87b08ee87956f9f4.patch'
         # Bootsplash
         '0001-bootsplash.patch'
         '0002-bootsplash.patch'
@@ -62,13 +68,19 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('bb26f155f39a41ee6b3f5ec01f655fb9caeabd35c2e9909541e7cee260f3d0e8'
-            'b8c355a5fe65c4d5fb1b1c270a863a4e335fde7e997d1f97dbf55ad3bee6722b'
+sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
+            'b7c0c14fcc945dbbd3194786bc4834d812b23666fcd3cf49790a74e217473773'
+            '9157d7a123bc8a76500e96bb226374856ae6fd77ba2a9ea1b8b9d86740b643ea'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
             '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
+            '56eff49cb26e0e0d0e56aca5f17747f490decc59eaa09282064e4ca6cfee3626'
+            'e76d83667f6caab97b3a36ed1bb3203f7a772cf885a79dca0f6fe05d496669a6'
+            '0b547e3483982c0e3738f5580797856f62a8c0033fb436dec516a38ec8d7e5a2'
+            '4ae9ed4dfa65f9dc9b377a904f0889543b50816d9b28650059efca63abdde330'
+            '6b42cde6b1290383451104072587c605a2dd253c793f966b02844966c93f56f3'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
@@ -97,6 +109,14 @@ prepare() {
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+
+  # add Ubuntu patches for snapd
+  # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
+  patch -Np1 -i "${srcdir}/0001-ubuntu-apparmor.patch"
+  patch -Np1 -i "${srcdir}/0002-ubuntu-apparmor.patch"
+  patch -Np1 -i "${srcdir}/0003-ubuntu-apparmor.patch"
+  patch -Np1 -i "${srcdir}/0004-ubuntu-apparmor.patch"
+#  patch -Np1 -i "${srcdir}/0005-ubuntu-apparmor.patch"
 
   # Add bootsplash - http://lkml.iu.edu/hypermail/linux/kernel/1710.3/01542.html
   patch -Np1 -i "${srcdir}/0001-bootsplash.patch"
