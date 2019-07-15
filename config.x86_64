@@ -1,6 +1,10 @@
 #
 # Automatically generated file; DO NOT EDIT.
+<<<<<<< HEAD
 # Linux/x86 5.2.1-1 Kernel Configuration
+=======
+# Linux/x86 5.2.0-0 Kernel Configuration
+>>>>>>> 1d74a19d24dcbccaa8a06639684a5462942ec794
 #
 
 #
@@ -3318,7 +3322,11 @@ CONFIG_LED_TRIGGER_PHY=y
 CONFIG_SFP=m
 CONFIG_AMD_PHY=m
 CONFIG_AQUANTIA_PHY=m
+<<<<<<< HEAD
 CONFIG_AX88796B_PHY=m
+=======
+# CONFIG_AX88796B_PHY is not set
+>>>>>>> 1d74a19d24dcbccaa8a06639684a5462942ec794
 CONFIG_AT803X_PHY=m
 CONFIG_BCM7XXX_PHY=m
 CONFIG_BCM87XX_PHY=m

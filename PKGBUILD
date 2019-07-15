@@ -62,9 +62,8 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0011-bootsplash.patch'
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
-sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            'b7c0c14fcc945dbbd3194786bc4834d812b23666fcd3cf49790a74e217473773'
-            '9157d7a123bc8a76500e96bb226374856ae6fd77ba2a9ea1b8b9d86740b643ea'
+sha256sums=('bb26f155f39a41ee6b3f5ec01f655fb9caeabd35c2e9909541e7cee260f3d0e8'
+            'b8c355a5fe65c4d5fb1b1c270a863a4e335fde7e997d1f97dbf55ad3bee6722b'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
