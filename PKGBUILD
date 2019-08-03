@@ -16,7 +16,7 @@ _bfq=v9
 _bfqdate=20181212
 _sub=3
 pkgver=5.2.5
-pkgrel=1
+pkgrel=2
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -42,7 +42,11 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/0adb328...698937e.patch"
         #0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/sirlucjan/kernel-patches/raw/master/4.19/bfq-sq-mq/4.19-bfq-sq-mq-v9r1-2K181212-rc1.patch
         # ARCH Patches
-        0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+        0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
+        0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
+        0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
+        0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+        0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
         # MANJARO Patches
         # Ubuntu Appamor Patches
         '0001-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
@@ -71,7 +75,11 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            '37b86ca3de148a34258e3176dbf41488d9dbd19e93adbd22a062b3c41332ce85'
+            '6b035b48684bd62aea757dc1bc76c9f32f47968c4eed7b1cd7b3a9cbb81b51df'
+            '5c6bf14dcff8c80c2571fc02c08a9cd4291dbf20d46d09e4c288486b2cec7a92'
+            'f1a01aa9596a0c647529ca28c9ad8d0290fa8494b4f19b47651dc0d8c79056aa'
+            'c720b6fd410f388d68334144eb384ff308e29d34817c7b258649a71e718d48ed'
+            '42a13e5b2b7a4718036b666442440d78f4c585be22dea5ec23aab28a22c7a678'
             '56eff49cb26e0e0d0e56aca5f17747f490decc59eaa09282064e4ca6cfee3626'
             'e76d83667f6caab97b3a36ed1bb3203f7a772cf885a79dca0f6fe05d496669a6'
             '0b547e3483982c0e3738f5580797856f62a8c0033fb436dec516a38ec8d7e5a2'
@@ -104,7 +112,13 @@ prepare() {
   #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}`date +%Y%m%d`"
 
   # disable USER_NS for non-root users by default
-  patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by.patch
+  patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
+
+  # add Arch Patches
+  patch -Np1 -i ../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
+  patch -Np1 -i ../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
+  patch -Np1 -i ../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+  patch -Np1 -i ../0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
 
   # add Ubuntu patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
