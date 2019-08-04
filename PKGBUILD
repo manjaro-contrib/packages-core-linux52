@@ -14,9 +14,9 @@ _basever=52
 _aufs=20181217
 _bfq=v9
 _bfqdate=20181212
-_sub=3
-pkgver=5.2.5
-pkgrel=2
+_sub=6
+pkgver=5.2.6
+pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -69,7 +69,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            '0cfbe326708f7805517117dfa3b023a6ea48c1af04f72864620bfe30af017a35'
+            '5209a0263d9d2d2dd0f8c04129a7e386ee7b7d037c7358db31754c2323643409'
             'e346f3a6a8f067bed7a544bb8eacdaf43eef4a83c2f7be3ea72825bf46439e65'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
