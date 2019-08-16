@@ -14,7 +14,7 @@ _basever=52
 _aufs=20181217
 _bfq=v9
 _bfqdate=20181212
-pkgver=5.2.8
+pkgver=5.2.9
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -68,7 +68,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            '41df22ac3e5b3f729276c429299eb72d4db4789c43a9d35dd7f3002aeafe9999'
+            '7edb11f988c1fa13c1c5e75fb42a3b73f02cdd97ceb3459fc942803f643f1f13'
             '2edd8699e7cbb8412edac2502ef327431d4ba666d54ca2476c3a33f07946410d'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
@@ -79,11 +79,11 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             'f1a01aa9596a0c647529ca28c9ad8d0290fa8494b4f19b47651dc0d8c79056aa'
             'c720b6fd410f388d68334144eb384ff308e29d34817c7b258649a71e718d48ed'
             '42a13e5b2b7a4718036b666442440d78f4c585be22dea5ec23aab28a22c7a678'
-            '56eff49cb26e0e0d0e56aca5f17747f490decc59eaa09282064e4ca6cfee3626'
-            'e76d83667f6caab97b3a36ed1bb3203f7a772cf885a79dca0f6fe05d496669a6'
-            '0b547e3483982c0e3738f5580797856f62a8c0033fb436dec516a38ec8d7e5a2'
-            '4ae9ed4dfa65f9dc9b377a904f0889543b50816d9b28650059efca63abdde330'
-            '6b42cde6b1290383451104072587c605a2dd253c793f966b02844966c93f56f3'
+            '4b4146786e68af3bd49e9fabdbc92232e51cb2da179ba8037287b96d8addd17c'
+            'ac2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
+            '749ac28edc2cd2ac3a4406becc13327a1ece3445196ca41cbfca460454fa01bf'
+            'e55e88fe22256f079f5ac7b015c2d510912cae6f48a27a0f768b8f5f6acfc11b'
+            '3f0bd22efeff1dbb326e86b8f4f4e07a5de3ed7da820c14defa597c2eef8fb21'
             'a504f6cf84094e08eaa3cc5b28440261797bf4f06f04993ee46a20628ff2b53c'
             'e096b127a5208f56d368d2cb938933454d7200d70c86b763aa22c38e0ddb8717'
             '8c1c880f2caa9c7ae43281a35410203887ea8eae750fe8d360d0c8bf80fcc6e0'
