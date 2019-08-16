@@ -45,7 +45,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
         0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
         0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
-        0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
+        #0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
         # MANJARO Patches
         # Ubuntu Appamor Patches
         '0001-ubuntu-apparmor.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
@@ -78,7 +78,6 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '5c6bf14dcff8c80c2571fc02c08a9cd4291dbf20d46d09e4c288486b2cec7a92'
             'f1a01aa9596a0c647529ca28c9ad8d0290fa8494b4f19b47651dc0d8c79056aa'
             'c720b6fd410f388d68334144eb384ff308e29d34817c7b258649a71e718d48ed'
-            '42a13e5b2b7a4718036b666442440d78f4c585be22dea5ec23aab28a22c7a678'
             '4b4146786e68af3bd49e9fabdbc92232e51cb2da179ba8037287b96d8addd17c'
             'ac2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
             '749ac28edc2cd2ac3a4406becc13327a1ece3445196ca41cbfca460454fa01bf'
@@ -117,7 +116,7 @@ prepare() {
   patch -Np1 -i ../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
   patch -Np1 -i ../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
   patch -Np1 -i ../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
-  patch -Np1 -i ../0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
+#  patch -Np1 -i ../0005-netfilter-nf_tables-fix-module-autoload-for-redir.patch
 
   # add Ubuntu patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
