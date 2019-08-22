@@ -11,7 +11,7 @@ pkgname=('linux52' 'linux52-headers')
 _kernelname=-MANJARO
 _basekernel=5.2
 _basever=52
-_aufs=20181217
+_aufs=20190805
 _bfq=v9
 _bfqdate=20181212
 pkgver=5.2.9
@@ -26,20 +26,19 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         #https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git/snapshot/linux-stable-rc-$_commit.tar.gz
         #"linux-${pkgver}.tar.gz::https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-$_commit.tar.gz"
         # the main kernel config files
-        'config.x86_64' 'config' #'config.aufs'
+        'config.x86_64' 'config' 'config.aufs'
         "${pkgbase}.preset" # standard config files for mkinitcpio ramdisk
         '60-linux.hook'     # pacman hook for depmod
         '90-linux.hook'     # pacman hook for initramfs regeneration
-        #"aufs4.x-rcN-${_aufs}.patch.bz2"
-        #'aufs4-base.patch'
-        #'aufs4-kbuild.patch'
-        #'aufs4-loopback.patch'
-        #'aufs4-mmap.patch'
-        #'aufs4-standalone.patch'
-        #'tmpfs-idr.patch'
-        #'vfs-ino.patch'
-        #"0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/Algodev-github/bfq-mq/compare/0adb328...698937e.patch"
-        #0001-BFQ-${_bfq}-${_bfqdate}.patch::https://github.com/sirlucjan/kernel-patches/raw/master/4.19/bfq-sq-mq/4.19-bfq-sq-mq-v9r1-2K181212-rc1.patch
+        "aufs5.2-${_aufs}.patch"
+        'aufs5-base.patch'
+        'aufs5-kbuild.patch'
+        'aufs5-loopback.patch'
+        'aufs5-mmap.patch'
+        'aufs5-standalone.patch'
+        'proc_mounts.patch'
+        'tmpfs-idr.patch'
+        'vfs-ino.patch'
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
         0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
@@ -47,7 +46,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
         # MANJARO Patches
         '0001-apparmor-patch-to-provide-compatibility-with-v2-net-rules.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
-        '0002-apparmor-af_unix mediation.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/7a291673471aa583694ee760aa33e5a3f5ae9a9e.patch'
+        '0002-apparmor-af_unix-mediation.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/7a291673471aa583694ee760aa33e5a3f5ae9a9e.patch'
         '0003-apparmor-fix-use-after-free-in-sk_peer_label.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/9ae046ed7b54b01078e33227fa266282c41f981d.patch'
         '0004-apparmor-fix-apparmor-mediating-locking-non-fs-unix-sockets.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/b6a5dfbaa728854457570bf72b693a89550cc1f8.patch'
         '0001-amd_nb-add-pci-device-ids-for-family-17h-model-70h.patch::https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/patch/?id=3fd670c3ff9528dc5cc903cb3dad8e2cd4650095'
@@ -69,15 +68,25 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '7edb11f988c1fa13c1c5e75fb42a3b73f02cdd97ceb3459fc942803f643f1f13'
             '2edd8699e7cbb8412edac2502ef327431d4ba666d54ca2476c3a33f07946410d'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
+            'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
+            '2363cc0233478a6d3fd0f3cec41f8678e52ec43df997e258c21e1a760941eae6'
+            '92ed00303e7fcbfce24581b02ea9e5d5362cae0de3f2ec69e1ab0855a06f1560'
+            '92ed901d985f11b6a6d8f4325dcdb6607eae5a99bba6228d1cddffc4bd097e81'
+            '2a495b788db2750ba49e9f9e8e7585ff9b74ad7e5e0157dbd7655c47eab1511f'
+            '5131d82d440d5751e45ac0cf78326ba3fa99e72aa28ec1ace9fe70f3f31ea7cf'
+            '12e56fbb9aa0364fd780d411b313a372bcccb836b5f2549499bafae31552b179'
+            '2fd9e46483dea9d208700d81de69b131eacce151e477a7b5ca864de2e68096b4'
+            'a31c56dde63c7a8c179cd793544456b0bab93261bf975f6e7d5b5ab9e346ac6c'
+            '22b7f46720422082250e80a16a852ab9bcedcf1c81e98a8f3e12a8f0abe9829f'
             '6b035b48684bd62aea757dc1bc76c9f32f47968c4eed7b1cd7b3a9cbb81b51df'
             '5c6bf14dcff8c80c2571fc02c08a9cd4291dbf20d46d09e4c288486b2cec7a92'
             'f1a01aa9596a0c647529ca28c9ad8d0290fa8494b4f19b47651dc0d8c79056aa'
             'c720b6fd410f388d68334144eb384ff308e29d34817c7b258649a71e718d48ed'
             '4b4146786e68af3bd49e9fabdbc92232e51cb2da179ba8037287b96d8addd17c'
-            'c2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
+            'ac2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
             '749ac28edc2cd2ac3a4406becc13327a1ece3445196ca41cbfca460454fa01bf'
             'e55e88fe22256f079f5ac7b015c2d510912cae6f48a27a0f768b8f5f6acfc11b'
             '4690504af84e8c493132e8b7b1be57a0a0f940c420b05c14d4a17aef0ccbc16a'
@@ -95,8 +104,6 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '60e295601e4fb33d9bf65f198c54c7eb07c0d1e91e2ad1e0dd6cd6e142cb266d'
             '035ea4b2a7621054f4560471f45336b981538a40172d8f17285910d4e0e0b3ef')
 prepare() {
-  #mv "${srcdir}/linux-stable-rc-${_commit}" "${srcdir}/linux-${_basekernel}"
-  #mv "${srcdir}/linux-${_commit}" "${srcdir}/linux-${_basekernel}"
   cd "${srcdir}/linux-${_basekernel}"
 
   # add upstream patch
@@ -118,7 +125,7 @@ prepare() {
   # add patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
   patch -Np1 -i "${srcdir}/0001-apparmor-patch-to-provide-compatibility-with-v2-net-rules.patch"
-  patch -Np1 -i "${srcdir}/0002-apparmor-af_unix mediation.patch"
+  patch -Np1 -i "${srcdir}/0002-apparmor-af_unix-mediation.patch"
   patch -Np1 -i "${srcdir}/0003-apparmor-fix-use-after-free-in-sk_peer_label.patch"
   patch -Np1 -i "${srcdir}/0004-apparmor-fix-apparmor-mediating-locking-non-fs-unix-sockets.patch"
 
@@ -143,17 +150,15 @@ prepare() {
   git apply -p1 < "${srcdir}/0013-bootsplash.patch"
 
   # add aufs4 support
-#  patch -Np1 -i "${srcdir}/aufs4.x-rcN-${_aufs}.patch"
-#  patch -Np1 -i "${srcdir}/aufs4-base.patch"
-#  patch -Np1 -i "${srcdir}/aufs4-kbuild.patch"
-#  patch -Np1 -i "${srcdir}/aufs4-loopback.patch"
-#  patch -Np1 -i "${srcdir}/aufs4-mmap.patch"
-#  patch -Np1 -i "${srcdir}/aufs4-standalone.patch"
-#  patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
-#  patch -Np1 -i "${srcdir}/vfs-ino.patch"
-
-  # add BFQ scheduler
-#  patch -Np1 -i "${srcdir}/0001-BFQ-${_bfq}-${_bfqdate}.patch"
+  patch -Np1 -i "${srcdir}/aufs5.2-${_aufs}.patch"
+  patch -Np1 -i "${srcdir}/aufs5-base.patch"
+  patch -Np1 -i "${srcdir}/aufs5-kbuild.patch"
+  patch -Np1 -i "${srcdir}/aufs5-loopback.patch"
+  patch -Np1 -i "${srcdir}/aufs5-mmap.patch"
+  patch -Np1 -i "${srcdir}/aufs5-standalone.patch"
+  patch -Np1 -i "${srcdir}/proc_mounts.patch"
+  patch -Np1 -i "${srcdir}/tmpfs-idr.patch"
+  patch -Np1 -i "${srcdir}/vfs-ino.patch"
 
   if [ "${CARCH}" = "x86_64" ]; then
     cat "${srcdir}/config.x86_64" > ./.config
@@ -161,7 +166,7 @@ prepare() {
     cat "${srcdir}/config" > ./.config
   fi
 
-#  cat "${srcdir}/config.aufs" >> ./.config
+  cat "${srcdir}/config.aufs" >> ./.config
 
   if [ "${_kernelname}" != "" ]; then
     sed -i "s|CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=\"${_kernelname}\"|g" ./.config
