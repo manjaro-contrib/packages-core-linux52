@@ -15,7 +15,7 @@ _aufs=20190805
 _bfq=v9
 _bfqdate=20181212
 pkgver=5.2.9
-pkgrel=1
+pkgrel=2
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -42,9 +42,10 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
         0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
-        0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
-        0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+        #0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
+        #0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
         # MANJARO Patches
+        '5.2.10-rc1.patch::https://gitlab.manjaro.org/snippets/247/raw'
         '0001-apparmor-patch-to-provide-compatibility-with-v2-net-rules.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
         '0002-apparmor-af_unix-mediation.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/7a291673471aa583694ee760aa33e5a3f5ae9a9e.patch'
         '0003-apparmor-fix-use-after-free-in-sk_peer_label.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/9ae046ed7b54b01078e33227fa266282c41f981d.patch'
@@ -83,8 +84,7 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '22b7f46720422082250e80a16a852ab9bcedcf1c81e98a8f3e12a8f0abe9829f'
             '6b035b48684bd62aea757dc1bc76c9f32f47968c4eed7b1cd7b3a9cbb81b51df'
             '5c6bf14dcff8c80c2571fc02c08a9cd4291dbf20d46d09e4c288486b2cec7a92'
-            'f1a01aa9596a0c647529ca28c9ad8d0290fa8494b4f19b47651dc0d8c79056aa'
-            'c720b6fd410f388d68334144eb384ff308e29d34817c7b258649a71e718d48ed'
+            '9f43beb6f4f1f52b8d0bb2392109bae875474647a05f397e85b392551bb54691'
             '4b4146786e68af3bd49e9fabdbc92232e51cb2da179ba8037287b96d8addd17c'
             'ac2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
             '749ac28edc2cd2ac3a4406becc13327a1ece3445196ca41cbfca460454fa01bf'
@@ -112,15 +112,15 @@ prepare() {
   # add latest fixes from stable queue, if needed
   # http://git.kernel.org/?p=linux/kernel/git/stable/stable-queue.git
   # enable only if you have "gen-stable-queue-patch.sh" executed before
-  #patch -Np1 -i "${srcdir}/prepatch-${_basekernel}`date +%Y%m%d`"
+  patch -Np1 -i "${srcdir}/5.2.10-rc1.patch"
 
   # disable USER_NS for non-root users by default
   patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
 
   # add Arch Patches
   patch -Np1 -i ../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
-  patch -Np1 -i ../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
-  patch -Np1 -i ../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+  #patch -Np1 -i ../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
+  #patch -Np1 -i ../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
 
   # add patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
