@@ -14,7 +14,7 @@ _basever=52
 _aufs=20190805
 _bfq=v9
 _bfqdate=20181212
-pkgver=5.2.10
+pkgver=5.2.11
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -39,10 +39,10 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         'tmpfs-idr.patch'
         'vfs-ino.patch'
         # ARCH Patches
-        0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
-        0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
-        #0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
-        #0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+        '0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch'
+        '0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch'
+        #'0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch'
+        #'0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch'
         # MANJARO Patches
         '0001-apparmor-patch-to-provide-compatibility-with-v2-net-rules.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/6408dbde30855bb9a2af44c9053ba2329db57c7f.patch'
         '0002-apparmor-af_unix-mediation.patch::https://gitlab.com/apparmor/apparmor-kernel/commit/7a291673471aa583694ee760aa33e5a3f5ae9a9e.patch'
@@ -65,8 +65,8 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            '6fae3dfa150ea98196acd40e1b8e16b13710d07f607e900e418aa71787f872ff'
-            '2edd8699e7cbb8412edac2502ef327431d4ba666d54ca2476c3a33f07946410d'
+            'a1ce8ed0c1d2eacd357f198f02290eb15a7e4fa9da0babc68930c14246496972'
+            'ba79ab28d36b41f8158943a936bc15aea6fef4918ef21dcae8f30abadf50bb73'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
@@ -113,12 +113,12 @@ prepare() {
   #patch -Np1 -i "${srcdir}/gen-stable-queue-patch"
 
   # disable USER_NS for non-root users by default
-  patch -Np1 -i ../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch
+  patch -Np1 -i '../0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch'
 
   # add Arch Patches
-  patch -Np1 -i ../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch
-  #patch -Np1 -i ../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch
-  #patch -Np1 -i ../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch
+  patch -Np1 -i '../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch'
+  # patch -Np1 -i '../0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch'
+  # patch -Np1 -i '../0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch'
 
   # add patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
