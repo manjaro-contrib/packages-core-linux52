@@ -11,10 +11,10 @@ pkgname=('linux52' 'linux52-headers')
 _kernelname=-MANJARO
 _basekernel=5.2
 _basever=52
-_aufs=20190805
+_aufs=20190902
 _bfq=v9
 _bfqdate=20181212
-pkgver=5.2.11
+pkgver=5.2.13
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -65,14 +65,14 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            'a1ce8ed0c1d2eacd357f198f02290eb15a7e4fa9da0babc68930c14246496972'
+            '75e9bff5e377620870c16e476ac0c90b06f2b2b9e064bfb5ab69a6ea204c37e8'
             'ba79ab28d36b41f8158943a936bc15aea6fef4918ef21dcae8f30abadf50bb73'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            '2363cc0233478a6d3fd0f3cec41f8678e52ec43df997e258c21e1a760941eae6'
+            '7455e6fffaa2c19450dd5c9e7fb05f310665ad8a2abbf9038aefdd37a61b672e'
             '92ed00303e7fcbfce24581b02ea9e5d5362cae0de3f2ec69e1ab0855a06f1560'
             '92ed901d985f11b6a6d8f4325dcdb6607eae5a99bba6228d1cddffc4bd097e81'
             '2a495b788db2750ba49e9f9e8e7585ff9b74ad7e5e0157dbd7655c47eab1511f'
