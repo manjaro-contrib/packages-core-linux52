@@ -14,8 +14,8 @@ _basever=52
 _aufs=20190902
 _bfq=v9
 _bfqdate=20181212
-pkgver=5.2.14
-pkgrel=2
+pkgver=5.2.15
+pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -41,7 +41,6 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         # ARCH Patches
         '0001-add-sysctl-to-disallow-unprivileged-CLONE_NEWUSER-by-default.patch'
         '0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch'
-        '0003-btrfs-fix-unwritten-extent-buffers-and-hangs.patch'
         #'0003-iwlwifi-mvm-disable-TX-AMSDU-on-older-NICs.patch'
         #'0004-iwlwifi-add-support-for-SAR-South-Korea-limitation.patch'
         # MANJARO Patches
@@ -66,7 +65,7 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            'ee77adddc2daa998fd861efd065976776ee100f06b7dff9be58e84f7b47feb12'
+            '7efc97baaa7d6760df8a10c882c1b8ad4aa06f24d201c79344571c01d1426590'
             'ba79ab28d36b41f8158943a936bc15aea6fef4918ef21dcae8f30abadf50bb73'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
@@ -83,7 +82,6 @@ sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
             '22b7f46720422082250e80a16a852ab9bcedcf1c81e98a8f3e12a8f0abe9829f'
             '6b035b48684bd62aea757dc1bc76c9f32f47968c4eed7b1cd7b3a9cbb81b51df'
             '5c6bf14dcff8c80c2571fc02c08a9cd4291dbf20d46d09e4c288486b2cec7a92'
-            'fc26a05d0725bf120cd3b893a9ae04ac31b9ae8c4954a3fe7f1310dd1b69de94'
             '4b4146786e68af3bd49e9fabdbc92232e51cb2da179ba8037287b96d8addd17c'
             'ac2cff4d3b04dde98bafc67e1a898fa8628f3bacba08531ce473edc43ddcccff'
             '749ac28edc2cd2ac3a4406becc13327a1ece3445196ca41cbfca460454fa01bf'
@@ -119,7 +117,6 @@ prepare() {
 
   # add Arch Patches
   patch -Np1 -i '../0002-ZEN-Add-CONFIG-for-unprivileged_userns_clone.patch'
-  patch -Np1 -i '../0003-btrfs-fix-unwritten-extent-buffers-and-hangs.patch'
 
   # add patches for snapd
   # https://gitlab.com/apparmor/apparmor-kernel/tree/5.2-outoftree
