@@ -14,7 +14,7 @@ _basever=52
 _aufs=20190902
 _bfq=v9
 _bfqdate=20181212
-pkgver=5.2.19
+pkgver=5.2.20
 pkgrel=1
 arch=('i686' 'x86_64')
 url="http://www.kernel.org/"
@@ -63,14 +63,14 @@ source=("https://www.kernel.org/pub/linux/kernel/v5.x/linux-${_basekernel}.tar.x
         '0012-bootsplash.patch'
         '0013-bootsplash.patch')
 sha256sums=('54ad66f672e1a831b574f5e704e8a05f1e6180a8245d4bdd811208a6cb0ac1e7'
-            'a99f39124c177e409d4ce0892b0fbf1409036c548e6b07faf518094e5ff32bdd'
+            '2339854e8d89c2c9d2c4c486552fe5f58de4a933927e86ec5ddc2664402ed7e1'
             'ba79ab28d36b41f8158943a936bc15aea6fef4918ef21dcae8f30abadf50bb73'
             'b7464c3bcbb4beeb66d1f3e35f61881018e34a93d95e508892c369d4bbd8a03e'
             'b44d81446d8b53d5637287c30ae3eb64cae0078c3fbc45fcf1081dd6699818b5'
             '43942683a7ff01b180dff7f3de2db4885d43ab3d4e7bd0e1918c3aaf2ee061f4'
             'ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21'
             '90831589b7ab43d6fab11bfa3ad788db14ba77ea4dc03d10ee29ad07194691e1'
-            'dbf0d3e9c4b2f9b110a9af4c66c02d18e393b0c12007cd429c08da56e60a0c29'
+            'dac88e479c85fc596781fbb917982177254e0a8146aabb9fcaf820646ee3ab93'
             '92ed00303e7fcbfce24581b02ea9e5d5362cae0de3f2ec69e1ab0855a06f1560'
             '92ed901d985f11b6a6d8f4325dcdb6607eae5a99bba6228d1cddffc4bd097e81'
             '2a495b788db2750ba49e9f9e8e7585ff9b74ad7e5e0157dbd7655c47eab1511f'
